@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music player Design</title>
+    <link rel="stylesheet" href="music.css">
+    <!-- Add this inside the <head> tag -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="music-player">
+            <nav>
+                <div class="circle">
+                    <i class="fa-solid fa-angles-left"></i>
+                </div>
+                 <div class="circle">
+                 <i class="fa-solid fa-bars"></i>   
+                 </div>
+            </nav>
+            <img src="music.jpg" class="song-img">
+            <h1>Deema Deema</h1>
+            <p>Anirudh</p>
+
+            <audio id="song">
+                <source src="music1.mp3" type="audio/mpeg">
+            </audio>
+            <input type="range" value="0" id="progress">
+          
+    
+            <div class="controls">
+                <div><i class="fa-solid fa-backward"></i></div>
+                <div onclick="playpause()"><i class="fa-solid fa-play" id="ctrlIcon"></i></div>
+                <div><i class="fa-solid fa-forward"></i></div>
+            </div>
+        </div>
+    </div>
+    <script>
+    const songs = [
+        {
+            title: "Deema Deema",
+            artist: "Anirudh",
+            file: "media1.mp3",
+            image: "music1.jpg"
+        },
+        {
+            title: "Nain The Crew",
+            artist: "Diljit Dosanjh,Ft.Badshah",
+            file: "crew.mp3",
+            image: "music2.jpg"
+        }
+    ];
+
+    let currentSongIndex = 0;
+
+    const song = document.getElementById("song");
+    const title = document.getElementById("song-title");
+    const artist = document.getElementById("song-artist");
+    const image = document.getElementById("song-img");
+    const progress = document.getElementById("progress");
+    const ctrlIcon = document.getElementById("ctrlIcon");
+
+    function loadSong(index) {
+        const s = songs[index];
+        title.textContent = s.title;
+        artist.textContent = s.artist;
+        image.src = s.image;
+        song.src = s.file;
+        song.load();
+    }
+
+    function playpause() {
+        if (ctrlIcon.classList.contains("fa-pause")) {
+            song.pause();
+            ctrlIcon.classList.remove("fa-pause");
+            ctrlIcon.classList.add("fa-play");
+        } else {
+            song.play();
+            ctrlIcon.classList.add("fa-pause");
+            ctrlIcon.classList.remove("fa-play");
+        }
+    }
+
+    function forward() {
+        currentSongIndex = (currentSongIndex + 1) % songs.length;
+        loadSong(currentSongIndex);
+        song.play();
+        ctrlIcon.classList.add("fa-pause");
+        ctrlIcon.classList.remove("fa-play");
+    }
+
+    function backward() {
+        currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+        loadSong(currentSongIndex);
+        song.play();
+        ctrlIcon.classList.add("fa-pause");
+        ctrlIcon.classList.remove("fa-play");
+    }
+
+    song.onloadedmetadata = function () {
+        progress.max = song.duration;
+        progress.value = song.currentTime;
+    };
+
+    song.ontimeupdate = function () {
+        progress.value = song.currentTime;
+    };
+
+    progress.onchange = function () {
+        song.currentTime = progress.value;
+        song.play();
+        ctrlIcon.classList.add("fa-pause");
+        ctrlIcon.classList.remove("fa-play");
+    };
+
+    // Attach the named functions to the buttons
+    document.querySelector(".fa-forward").onclick = forward;
+    document.querySelector(".fa-backward").onclick = backward;
+
+    // Load the first song on start
+    loadSong(currentSongIndex);
+</script>
+
+    
+</body>
+</html>
